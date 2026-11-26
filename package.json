@@ -1,0 +1,17 @@
+{
+  "name": "mate-de-troll-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.22.0" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "deploy": "npm run build && cf deploy"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.6",
+    "wrangler": "^4.168.0"
+  }
+}
