@@ -29,18 +29,22 @@ Abrir `http://127.0.0.1:4173`. Después de editar, volver a ejecutar `npm run bu
 
 ## Actualizaciones desde GitHub
 
-El repositorio es `ArvoSalmi/mate-de-troll-web` y la rama de producción es `main`. La primera versión fue publicada con la integración de Cloudflare mediante la API de Static Assets. La conexión de Workers Builds con GitHub **todavía requiere autorización del propietario**: la API devolvió «This project is disconnected from your Git account». No existe aún un despliegue automático por push.
+La conexión GitHub → Cloudflare Workers Builds quedó autorizada y verificada el 26 de noviembre de 2026. El repositorio es `ArvoSalmi/mate-de-troll-web`; los push a `main` disparan compilación y despliegue de producción.
 
-Para completar la vinculación una sola vez:
+Configuración comprobada:
 
-1. En Cloudflare: **Workers & Pages → web → Settings → Builds → Connect**.
-2. Elegir GitHub y autorizar acceso al repositorio `ArvoSalmi/mate-de-troll-web`.
-3. Rama de producción: `main`. Directorio raíz: `/`.
-4. Comando de compilación: `npm run build && npm run check`.
-5. Comando de despliegue: `npx cf deploy`.
-6. Configurar `NODE_VERSION=24.22.0` si el entorno no respeta `.nvmrc`.
-7. Completar el token de despliegue que solicita Cloudflare dentro de su propio flujo. No copiar credenciales al repositorio ni al chat.
-8. Ejecutar el primer build y comprobar su resultado. Solo después queda confirmado el despliegue automático en los siguientes push.
+| Parámetro | Valor |
+| --- | --- |
+| Worker | `web` |
+| Rama | `main` |
+| Directorio raíz | `/` |
+| Node.js | `24.22.0` (variable `NODE_VERSION`) |
+| Compilación | `npm run build && npm run check` |
+| Despliegue | `npx cf deploy` |
+
+No usar `--prebuilt` con el comando de compilación actual: este genera `dist/`; `cf deploy` construye además el paquete de Cloudflare. El token de despliegue lo administra Workers Builds, sin credenciales dentro del repositorio.
+
+Primera prueba completa: build `a59e8ac6-3b68-48a2-919b-ff12323050a6`, resultado correcto, versión publicada `5576ff05-97d1-4d3d-9cfb-d49cbd6c7a8a`. Comprobar en Cloudflare **Workers & Pages → web → Settings → Builds** el estado de cada cambio antes de darlo por publicado. GitHub Actions también comprueba el sitio, pero su éxito por sí solo no demuestra que Cloudflare haya terminado el despliegue.
 
 Para despliegues manuales desde la PC, después de iniciar sesión una vez con `npx cf auth login`, usar `npm run deploy`. La sesión del conector de Cloudflare y la sesión de la CLI son independientes.
 
@@ -68,7 +72,7 @@ Antes de habilitar otra descarga: preparar el paquete, verificar versión, requi
 
 Sin formularios, cuentas, analítica añadida, cookies de seguimiento ni publicidad. Los enlaces externos llevan a Instagram, Cafecito y GitHub. Cloudflare puede tratar datos técnicos del alojamiento. Los encabezados de seguridad están en `public/_headers`.
 
-Los scripts `asset-manifest.mjs` y `upload-assets.mjs` se usan para la publicación inicial por API; este último recibe únicamente una sesión temporal por stdin y no persiste credenciales. El flujo habitual después de vincular Workers Builds será push a `main`.
+Los scripts `asset-manifest.mjs` y `upload-assets.mjs` se usan para la publicación inicial por API; este último recibe únicamente una sesión temporal por stdin y no persiste credenciales. El flujo habitual es push a `main` y comprobar el resultado del despliegue de Workers Builds.
 
 El contenido y el arte de marca pertenecen al proyecto Mate de troll. Este repositorio no concede una licencia de código abierto sobre las aplicaciones mostradas.
 
