@@ -40,17 +40,5 @@ export const catalog = [
     notes: ['La descarga pública está en preparación. La versión local actual es 0.4.', 'La conexión usa HTTPS local con certificado propio; la guía de instalación explicará cómo reconocer el enlace de tu PC.', 'No se garantiza la misma calidad ni todos los modos de la app nativa de cámara.'], downloads: [],
     changes: 'La versión local 0.4 agrega ayudas de fotografía y controles compartidos entre Windows y el celular. Queda pendiente preparar la publicación descargable.',
     privacy: 'La cámara, el sonido y los archivos se intercambian por la red local. No necesita instalar una APK ni crear una cuenta. El enlace de sesión contiene una clave privada y cambia al reiniciar.'
-  },
-  {
-    slug: 'fruits-power-up', name: 'Fruits Power Up', category: 'Juegos', kind: 'Una cosecha con poderes', platforms: 'PC · Edición en desarrollo', version: '2.0 · Cartoon Edition', state: 'En preparación', available: false,
-    description: 'Mové la canasta, atrapá frutas y combiná recetas para sobrevivir a un huerto lleno de sorpresas.',
-    image: '/assets/fruits.webp', imageAlt: 'Partida de la edición en desarrollo de Fruits Power Up, con canasta, frutas y ruleta frutal', visual: 'fruits', caption: 'Captura de la edición Cartoon 2.0 en desarrollo.',
-    intro: 'Un juego de reflejos en un huerto fantástico: cosechá frutas, esquivá peligros y prepará poderes con tus últimas capturas.',
-    features: ['Recetas que activan poderes como imán, escudo o canasta amplia.', 'Eventos del huerto y aliados que te ayudan durante la partida.', 'Personajes y fondos seleccionables.', 'Récords locales y opción de movimiento reducido.'],
-    requirements: ['Edición para PC en desarrollo con Godot.', 'Ratón y teclado.', 'Los requisitos y el instalador definitivos se informarán al publicar la versión descargable.'],
-    steps: ['Mové el ratón para llevar la canasta de un lado al otro.', 'Atrapá frutas sanas y evitá las podridas y los peligros.', 'Usá clic derecho para activar una receta, espacio para la ruleta y Esc para pausar.'],
-    notes: ['La edición mostrada es Cartoon Edition 2.0, todavía sin instalador público.', 'La ruleta es una mecánica de puntaje dentro del juego; no hay apuestas ni premios en dinero.'], downloads: [],
-    changes: 'La edición local 2.0 incorpora recetas, eventos, aliados y personajes de huerto. La exportación pública está en preparación.',
-    privacy: 'Los récords y las opciones se guardan en el equipo. La edición revisada no necesita una cuenta para jugar.'
   }
 ];

@@ -53,7 +53,8 @@ Revisado el 26 de noviembre de 2026:
 | CafeLate | 0.2.2 | Instalador Windows, ZIP y APK publicados en CafeLate-Releases |
 | Pendrive inalámbrico | 0.4.0 local | Publicación pendiente y validaciones físicas pendientes |
 | Espejo | 0.4 local | Publicación pendiente |
-| Fruits Power Up | Cartoon Edition 2.0 local | Publicación pendiente; no confundir con el ejecutable original |
+| Juegos de mesa | En desarrollo | Futuro sitio gratuito de juegos de navegador |
+| Modelos 3D | Catálogo en preparación | Futuras opciones gratuitas y de pago, sin ventas habilitadas |
 
 No se incorporaron binarios de las apps, datos de usuario, QR, claves ni código privado al sitio. No se publican nuevas versiones de aplicaciones como consecuencia de actualizar este catálogo. Las fichas distinguen funciones implementadas de limitaciones conocidas.
 
@@ -70,3 +71,7 @@ Sin formularios, cuentas, analítica añadida, cookies de seguimiento ni publici
 Los scripts `asset-manifest.mjs` y `upload-assets.mjs` se usan para la publicación inicial por API; este último recibe únicamente una sesión temporal por stdin y no persiste credenciales. El flujo habitual después de vincular Workers Builds será push a `main`.
 
 El contenido y el arte de marca pertenecen al proyecto Mate de troll. Este repositorio no concede una licencia de código abierto sobre las aplicaciones mostradas.
+
+## Organización comercial
+
+El catálogo no promete que todo sea gratuito. Herramientas, juegos y modelos 3D pueden tener modalidades distintas; el precio y la licencia deben indicarse por producto. No hay planes ficticios ni cobros implementados. Fruits Power Up se retiró del catálogo público por decisión del propietario; no agregarlo de nuevo ni anunciar una página de Steam sin enlace confirmado. No agregar todavía el Gestor de deudores.
